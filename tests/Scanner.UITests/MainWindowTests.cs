@@ -51,9 +51,19 @@ public sealed class MainWindowTests
         var path = Path.Combine(app.DataFolder, "documento.pdf");
         var name = Retry.WhileNull(() => dialog.FindFirstDescendant(app.Cf.ByAutomationId("1001")), ScanApp.Timeout).Result!;
         name.Patterns.Value.Pattern.SetValue(path);
-        ScanApp.Press(dialog.FindFirstDescendant(app.Cf.ByAutomationId("1"))!.AsButton());
+        ScanApp.PressNoWait(dialog.FindFirstDescendant(app.Cf.ByAutomationId("1"))!.AsButton());
+
+        // En PDF pregunta si se protege con contraseña: se escribe dos veces y se protege.
+        // (El diálogo de guardar tarda un momento en irse: se espera a la ventana con la casilla.)
+        var password = Retry.WhileNull(() => app.Main.ModalWindows.FirstOrDefault(m => m.FindFirstDescendant(app.Cf.ByAutomationId("PdfPasswordBox")) is not null),
+            ScanApp.Timeout, throwOnTimeout: true, timeoutMessage: "No pregunta la contraseña").Result!;
+        app.ById(password, "PdfPasswordBox").AsTextBox().Enter("secreto");
+        app.ById(password, "PdfPasswordRepeatBox").AsTextBox().Enter("secreto");
+        app.Capture(password, "contrasena-pdf");
+        ScanApp.Press(app.Button(password, "ProtectButton"));
         Assert.True(Wait(() => File.Exists(path)), "no se guarda el PDF");
         Assert.StartsWith("%PDF", File.ReadAllText(path)[..4]);
+        Assert.Contains("/Encrypt", File.ReadAllText(path, System.Text.Encoding.Latin1));
         Assert.True(Wait(() => app.TryById(app.Main, "LastNameText")?.Name == "documento.pdf"));
         Assert.Null(app.TryById(app.Main, "Page1"));   // guardado: el documento se vacía
         Assert.False(app.Button(app.Main, "SaveButton").IsEnabled);

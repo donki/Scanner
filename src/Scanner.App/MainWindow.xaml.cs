@@ -758,11 +758,18 @@ public partial class MainWindow : Window
             return;
         var format = OutputFormats.FromExtension(Path.GetExtension(picked)) ?? OutputFormats.All[Math.Clamp(filterIndex - 1, 0, OutputFormats.All.Count - 1)];
         var path = Path.ChangeExtension(picked, OutputFormats.Extension(format));
-        await SaveDocumentAsync(path, format);
+        string? password = null;
+        if (format == OutputFormat.Pdf)
+        {
+            if (PdfPasswordWindow.Ask(this) is not { } choice)
+                return;
+            password = choice.Password;
+        }
+        await SaveDocumentAsync(path, format, password);
     }
 
     /// <summary>Guarda el documento (fuera del hilo de la interfaz) y enseña dónde ha quedado.</summary>
-    internal async Task SaveDocumentAsync(string path, OutputFormat format)
+    internal async Task SaveDocumentAsync(string path, OutputFormat format, string? pdfPassword = null)
     {
         var s = App.Settings;
         _busy = true;
@@ -774,7 +781,7 @@ public partial class MainWindow : Window
         try
         {
             var pages = _workflow.Document.Count;
-            var saved = await _workflow.SaveDocumentAsync(path, format, s.EffectiveQuality().JpegQuality);
+            var saved = await _workflow.SaveDocumentAsync(path, format, s.EffectiveQuality().JpegQuality, pdfPassword);
             s.SaveFolder = Path.GetDirectoryName(path) ?? s.SaveFolder;
             s.SingleFormat = format;
             s.Save();

@@ -13,7 +13,7 @@ namespace SocScanner.Output;
 /// </summary>
 public static class ImageSaver
 {
-    public static IReadOnlyList<string> Save(IReadOnlyList<ScannedPage> pages, OutputFormat format, string path, int jpegQuality)
+    public static IReadOnlyList<string> Save(IReadOnlyList<ScannedPage> pages, OutputFormat format, string path, int jpegQuality, string? pdfPassword = null)
     {
         if (pages.Count == 0)
             throw new ArgumentException("No pages", nameof(pages));
@@ -24,12 +24,12 @@ public static class ImageSaver
             if (!string.IsNullOrEmpty(folder))
                 Directory.CreateDirectory(folder);
             if (paths.Count == 1)
-                WriteAtomically(paths[0], s => Write(s, pages, format, jpegQuality));
+                WriteAtomically(paths[0], s => Write(s, pages, format, jpegQuality, pdfPassword));
             else
                 for (var i = 0; i < pages.Count; i++)
                 {
                     var one = new[] { pages[i] };
-                    WriteAtomically(paths[i], s => Write(s, one, format, jpegQuality));
+                    WriteAtomically(paths[i], s => Write(s, one, format, jpegQuality, pdfPassword));
                 }
             return paths;
         }
@@ -49,11 +49,11 @@ public static class ImageSaver
         }
     }
 
-    public static void Write(Stream stream, IReadOnlyList<ScannedPage> pages, OutputFormat format, int jpegQuality)
+    public static void Write(Stream stream, IReadOnlyList<ScannedPage> pages, OutputFormat format, int jpegQuality, string? pdfPassword = null)
     {
         if (format == OutputFormat.Pdf)
         {
-            PdfWriter.Write(stream, pages, jpegQuality);
+            PdfWriter.Write(stream, pages, jpegQuality, password: pdfPassword);
             return;
         }
         BitmapEncoder encoder = format switch

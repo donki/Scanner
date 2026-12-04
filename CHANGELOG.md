@@ -1,5 +1,21 @@
 # Changelog — sOC Scanner
 
+## 2026.12.4.0 — PDF con contraseña
+
+**Español**
+
+- **Al guardar en PDF pregunta si lo quieres proteger con contraseña.** Se escribe dos veces, con el
+  ojo para verla; el PDF va cifrado con AES de 256 bits (el cifrado estándar de PDF 2.0) y cualquier
+  lector la pide al abrirlo. «Sin contraseña» lo guarda como siempre. Comprobado con un lector de PDF
+  externo: la contraseña buena lo abre y la mala no.
+
+**English**
+
+- **Saving as PDF asks whether to protect it with a password.** It is typed twice, with the eye to
+  show it; the PDF is encrypted with 256-bit AES (the standard PDF 2.0 encryption) and any reader asks
+  for it when opening. «No password» saves it as before. Checked with an external PDF reader: the right
+  password opens it and a wrong one does not.
+
 ## 2026.11.1.1 — Microsoft Store
 
 **Español**

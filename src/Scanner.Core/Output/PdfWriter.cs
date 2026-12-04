@@ -11,16 +11,22 @@ namespace SocScanner.Output;
 /// PDF propio, sin bibliotecas: una página por hoja, del tamaño real de la hoja (píxeles ÷ ppp), con la
 /// imagen a página completa. El color y el gris van en JPEG (DCTDecode); el blanco y negro, en 1 bit
 /// comprimido sin pérdida (FlateDecode), que deja una hoja de texto en unas decenas de KB. PDF 1.4,
-/// el que abre cualquier lector.
+/// el que abre cualquier lector. Con contraseña, va cifrado con AES-256 (<see cref="PdfEncryption"/>) y
+/// se marca como PDF 1.7 con la extensión de nivel 8, la que trajo ese cifrado.
 /// </summary>
 public static class PdfWriter
 {
-    public static void Write(Stream output, IReadOnlyList<ScannedPage> pages, int jpegQuality, DateTime? created = null)
+    public static void Write(Stream output, IReadOnlyList<ScannedPage> pages, int jpegQuality, DateTime? created = null, string? password = null) =>
+        Write(output, pages, jpegQuality, created, string.IsNullOrEmpty(password) ? null : PdfEncryption.Create(password));
+
+    internal static void Write(Stream output, IReadOnlyList<ScannedPage> pages, int jpegQuality, DateTime? created, PdfEncryption? crypt)
     {
         if (pages.Count == 0)
             throw new ArgumentException("No pages", nameof(pages));
         var w = new Writer(output);
-        w.Raw("%PDF-1.4\n%âãÏÓ\n");
+        w.Raw(crypt is null ? "%PDF-1.4\n%âãÏÓ\n" : "%PDF-1.7\n%âãÏÓ\n");
+        byte[] Seal(byte[] data) => crypt is null ? data : crypt.Encrypt(data);
+        string Text(string text) => crypt is null ? $"({text})" : $"<{PdfEncryption.Hex(crypt.Encrypt(Encoding.Latin1.GetBytes(text)))}>";
 
         // 1 catálogo, 2 páginas, 3 información; luego por hoja: imagen, contenido y página.
         const int catalog = 1, pagesId = 2, info = 3;
@@ -31,6 +37,7 @@ public static class PdfWriter
             int imageId = next++, contentId = next++, pageId = next++;
             pageIds.Add(pageId);
             var (data, filter, colorSpace, bits) = EncodeImage(page, jpegQuality);
+            data = Seal(data);
             w.BeginObject(imageId);
             w.Raw($"<< /Type /XObject /Subtype /Image /Width {page.PixelWidth} /Height {page.PixelHeight} /ColorSpace /{colorSpace} /BitsPerComponent {bits} /Filter /{filter} /Length {data.Length} >>\nstream\n");
             w.Bytes(data);
@@ -38,7 +45,7 @@ public static class PdfWriter
             w.EndObject();
 
             var (pw, ph) = PageSizePoints(page);
-            var content = Encoding.ASCII.GetBytes($"q {F(pw)} 0 0 {F(ph)} 0 0 cm /Im0 Do Q\n");
+            var content = Seal(Encoding.ASCII.GetBytes($"q {F(pw)} 0 0 {F(ph)} 0 0 cm /Im0 Do Q\n"));
             w.BeginObject(contentId);
             w.Raw($"<< /Length {content.Length} >>\nstream\n");
             w.Bytes(content);
@@ -51,17 +58,26 @@ public static class PdfWriter
         }
 
         w.BeginObject(catalog);
-        w.Raw($"<< /Type /Catalog /Pages {pagesId} 0 R >>\n");
+        var extensions = crypt is null ? string.Empty : " /Extensions << /ADBE << /BaseVersion /1.7 /ExtensionLevel 8 >> >>";
+        w.Raw($"<< /Type /Catalog /Pages {pagesId} 0 R{extensions} >>\n");
         w.EndObject();
         w.BeginObject(pagesId);
         w.Raw($"<< /Type /Pages /Kids [{string.Join(" ", pageIds.Select(id => $"{id} 0 R"))}] /Count {pageIds.Count} >>\n");
         w.EndObject();
         var when = (created ?? DateTime.Now).ToString("yyyyMMddHHmmss", CultureInfo.InvariantCulture);
         w.BeginObject(info);
-        w.Raw($"<< /Producer (sOC Scanner) /Creator (sOC Scanner) /CreationDate (D:{when}) >>\n");
+        w.Raw($"<< /Producer {Text("sOC Scanner")} /Creator {Text("sOC Scanner")} /CreationDate {Text($"D:{when}")} >>\n");
         w.EndObject();
 
-        w.Finish(next, catalog, info);
+        var encrypt = 0;
+        if (crypt is not null)
+        {
+            encrypt = next++;
+            w.BeginObject(encrypt);
+            w.Raw(crypt.Dictionary() + "\n");
+            w.EndObject();
+        }
+        w.Finish(next, catalog, info, encrypt);
     }
 
     /// <summary>Tamaño de la página en puntos (1/72 de pulgada).</summary>
@@ -125,14 +141,21 @@ public static class PdfWriter
 
         public void EndObject() => Raw("endobj\n");
 
-        public void Finish(int count, int root, int info)
+        public void Finish(int count, int root, int info, int encrypt)
         {
             var xref = _written;
             var sb = new StringBuilder();
             sb.Append(CultureInfo.InvariantCulture, $"xref\n0 {count}\n0000000000 65535 f \n");
             for (var id = 1; id < count; id++)
                 sb.Append(CultureInfo.InvariantCulture, $"{_offsets[id]:D10} 00000 n \n");
-            sb.Append(CultureInfo.InvariantCulture, $"trailer\n<< /Size {count} /Root {root} 0 R /Info {info} 0 R >>\nstartxref\n{xref}\n%%EOF\n");
+            // Con cifrado, el diccionario /Encrypt y el identificador del fichero (los lectores lo esperan).
+            var extra = string.Empty;
+            if (encrypt != 0)
+            {
+                var id = PdfEncryption.Hex(System.Security.Cryptography.RandomNumberGenerator.GetBytes(16));
+                extra = $" /Encrypt {encrypt} 0 R /ID [<{id}> <{id}>]";
+            }
+            sb.Append(CultureInfo.InvariantCulture, $"trailer\n<< /Size {count} /Root {root} 0 R /Info {info} 0 R{extra} >>\nstartxref\n{xref}\n%%EOF\n");
             Raw(sb.ToString());
         }
     }

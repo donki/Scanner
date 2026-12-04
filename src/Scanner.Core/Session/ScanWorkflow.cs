@@ -89,13 +89,13 @@ public sealed class ScanWorkflow(Func<ScannerSettings> settings)
         return FileNaming.SeriesName(s.BatchPrefix, number, s.BatchDigits, s.BatchSuffix, s.BatchFormat);
     }
 
-    /// <summary>Guarda las hojas del documento y, si sale bien, lo vacía.</summary>
-    public async Task<IReadOnlyList<string>> SaveDocumentAsync(string path, OutputFormat format, int jpegQuality)
+    /// <summary>Guarda las hojas del documento y, si sale bien, lo vacía. En PDF, con contraseña si se da.</summary>
+    public async Task<IReadOnlyList<string>> SaveDocumentAsync(string path, OutputFormat format, int jpegQuality, string? pdfPassword = null)
     {
         if (Document.IsEmpty)
             return [];
         var pages = Document.Pages.ToList();
-        var saved = await Task.Run(() => ImageSaver.Save(pages, format, path, jpegQuality));
+        var saved = await Task.Run(() => ImageSaver.Save(pages, format, path, jpegQuality, pdfPassword));
         Document.Clear();
         return saved;
     }

@@ -36,6 +36,8 @@ PNG, TIFF o BMP**.
 - **El PDF lo escribe la propia aplicación** (sin bibliotecas): una página por hoja, del tamaño real
   de la hoja; el blanco y negro va en 1 bit sin pérdida (una hoja de texto ocupa unas decenas de KB) y
   el color y el gris en JPEG.
+- **PDF con contraseña**: al guardar en PDF pregunta si quieres protegerlo. Con contraseña va cifrado
+  con AES de 256 bits (el cifrado estándar de PDF 2.0) y cualquier lector la pide al abrirlo.
 - **Al terminar**: abrir, enseñar en su carpeta o copiar el fichero (se pega tal cual en un correo o
   un chat). Esc cancela un escaneo.
 - **Los fallos se explican** (sin papel, atasco, tapa abierta, ocupado, calentando —se reintenta

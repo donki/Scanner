@@ -94,6 +94,7 @@ public sealed class WindowTests
 
         var path = Path.Combine(SandboxFolder, "salida", "doc.pdf");
         SaveAs = (path, 1);
+        AnswerNoPassword();
         Run(() => Click(w.SaveButton));
         WaitUntil(() => File.Exists(path) && w.LastCard.Visibility == Visibility.Visible, "se guarda el PDF");
         Run(() =>
@@ -128,6 +129,52 @@ public sealed class WindowTests
         Close(w);
     }
 
+    private static void AnswerNoPassword() => Answer<PdfPasswordWindow>(p => Click(Find<Button>(p, "NoPasswordButton")));
+
+    [Fact]
+    public void Guardar_en_PDF_pregunta_la_contrasena_y_la_pone_si_se_escribe_dos_veces_igual()
+    {
+        var w = Open();
+        Scan(w);
+        var path = Path.Combine(SandboxFolder, "protegido", "doc.pdf");
+        SaveAs = (path, 1);
+
+        // Cancelar la pregunta no guarda nada.
+        Answer<PdfPasswordWindow>(p => Click(Find<Button>(p, "CancelButton")));
+        Run(() => Click(w.SaveButton));
+        Assert.False(File.Exists(path));
+        Assert.Equal(1, Run(() => App.App.Workflow.Document.Count));
+
+        // Vacía o distinta: se dice en la ventana y no se cierra; igual las dos veces: se protege.
+        var errors = new List<string>();
+        Answer<PdfPasswordWindow>(p =>
+        {
+            var first = Find<PasswordBox>(p, "PdfPasswordBox");
+            var second = Find<PasswordBox>(p, "PdfPasswordRepeatBox");
+            var error = Find<TextBlock>(p, "PdfPasswordError");
+            Click(Find<Button>(p, "ProtectButton"));
+            errors.Add(error.Text);
+            first.Password = "secreto";
+            Assert.Equal(Visibility.Collapsed, error.Visibility);   // al escribir se quita el aviso
+            second.Password = "secretos";
+            Click(Find<Button>(p, "ProtectButton"));
+            errors.Add(error.Text);
+            Assert.True(p.IsVisible);
+
+            // El ojo enseña la contraseña en una casilla de texto con lo mismo.
+            Click(Find<System.Windows.Controls.Primitives.ToggleButton>(p, "ShowPasswordButton"));
+            Assert.Equal("secreto", Find<TextBox>(p, "PdfPasswordBoxShown").Text);
+            second.Password = "secreto";
+            Click(Find<Button>(p, "ProtectButton"));
+        });
+        Run(() => Click(w.SaveButton));
+        WaitUntil(() => File.Exists(path), "se guarda el PDF protegido");
+        Assert.Equal([Loc.Get("ErrPdfPasswordEmpty"), Loc.Get("ErrPdfPasswordMismatch")], errors);
+        Assert.Contains("/Encrypt", System.Text.Encoding.Latin1.GetString(File.ReadAllBytes(path)));
+        Assert.Null(LastError);
+        Close(w);
+    }
+
     [Fact]
     public void Guardar_varias_hojas_en_JPG_hace_un_fichero_por_hoja_y_un_fallo_se_avisa()
     {
@@ -156,9 +203,10 @@ public sealed class WindowTests
         using (new FileStream(locked, FileMode.Open, FileAccess.Read, FileShare.None))
         {
             SaveAs = (locked, 1);
+            AnswerNoPassword();
             AnswerOk();
             Run(() => Click(w.SaveButton));
-            WaitUntil(() => Modals.Count > 0 && !Modals[^1].IsVisible, "avisa del fallo");
+            WaitUntil(() => Modals.Count > 1 && Modals[^1] is PromptWindow && !Modals[^1].IsVisible, "avisa del fallo");
         }
         Assert.Contains("abierto en otro programa", AllText(Modals[^1]));
         Assert.Equal(1, Run(() => App.App.Workflow.Document.Count));
