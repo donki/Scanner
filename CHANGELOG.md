@@ -1,4 +1,20 @@
-# Changelog — sOC Scanner
+﻿# Changelog — sOC Scanner
+
+## Sin versión nueva (2026-12-06) — Cobertura con la medida común
+
+**Español**
+
+- Solo pruebas: `tools\cobertura.ps1` mide la cobertura de toda la app con el script común
+  `Mobile/Shared/cobertura-app.py` (General §8.6: solo código ejecutable). 125 pruebas, todas en
+  verde; **84,6 %** sin las de integración. La cifra anterior (90,5 %) se midió con las de integración,
+  que usan el escáner y la cámara de verdad, y con otra cuenta: no se han quitado pruebas.
+
+**English**
+
+- Tests only: `tools\cobertura.ps1` measures whole-app coverage with the shared script
+  `Mobile/Shared/cobertura-app.py` (General §8.6: executable code only). 125 tests, all green;
+  **84.6 %** without the integration tests (the previous 90.5 % included them, with real scanner and
+  camera, and another count).
 
 ## 2026.12.4.0 — PDF con contraseña
 

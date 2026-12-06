@@ -81,18 +81,21 @@ ningún dispositivo de verdad) y las ventanas no se activan al abrirse.
 
 ## Pruebas
 
-`tests/Scanner.Tests` (xUnit): **113 pruebas**, todas en verde. Prueban la lógica y también **las
+`tests/Scanner.Tests` (xUnit): **125 pruebas** (2026-12-06), todas en verde. Prueban la lógica y también **las
 ventanas** (la principal con el escáner y la cámara simulados, calidad, guía, novedades, «Acerca de»,
 avisos), en un hilo STA propio, fuera de la pantalla y con los diálogos de Windows contestados por la
 prueba (`Ui.cs`). Dos de ellas son de integración y solo corren con `SOC_SCAN_INTEGRATION=1`:
 **escanean de verdad** con cada escáner que vea Windows (a 100 ppp, sin guardar nada) y toman una
-imagen con la primera cámara. Fecha: 2026-10-21.
+imagen con la primera cámara.
 
-- Cobertura de **toda la aplicación** (Core + Engine + interfaz, todo instrumentado):
-  **90,5 %** (2997 de 3308 líneas). Lógica (`Scanner.Core`): 98,7 %.
-- Lo que queda sin cubrir es sobre todo el arranque real (instancia única, `OnStartup`) y los caminos
+- Cobertura de **toda la aplicación** (General §8.6, solo líneas ejecutables, medida común
+  `Mobile/Shared/cobertura-app.py` desde `tools\cobertura.ps1`): **84,6 %** (3018 de 3566 líneas)
+  **sin** las de integración (2026-12-06). El 90,5 % del 2026-10-21 se midió **con** ellas y con la
+  cuenta de ReportGenerator: lo que falta sin integración es justo el escáner y la cámara de verdad
+  (`WinRtScanner`, `CameraDevice`), más el arranque real (instancia única, `OnStartup`) y los caminos
   de error del hardware que no se pueden provocar sin un dispositivo que falle.
-- Tiempo del banco: **≈ 6 s** (sin integración); **≈ 27 s** con las dos de integración.
+- Tiempo del banco: **≈ 13 s** de pruebas (≈ 48 s con el arranque de `dotnet test` y la cobertura);
+  **≈ 27 s** con las dos de integración (2026-10-21).
 
 `tests/Scanner.UITests` (FlaUI, modo aislado `SOC_SANDBOX`): **9 pruebas** de interfaz en **≈ 55 s**
 sobre el exe Debug (ver su [README](tests/Scanner.UITests/README.md)).
@@ -102,6 +105,7 @@ dotnet test tests\Scanner.Tests
 $env:SOC_SCAN_INTEGRATION=1; dotnet test tests\Scanner.Tests --collect:"XPlat Code Coverage"
 dotnet tool restore
 dotnet tool run reportgenerator -reports:tests\Scanner.Tests\TestResults\*\coverage.cobertura.xml -targetdir:cobertura -reporttypes:TextSummary
+pwsh tools\cobertura.ps1             # pruebas + cobertura de toda la app (medida común) + tiempo
 dotnet test tests\Scanner.UITests
 ```
 
