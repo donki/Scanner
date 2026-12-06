@@ -23,6 +23,11 @@ dotnet test tests\Scanner.UITests
 | Idioma | cambia al momento sin perder las hojas |
 | Acerca de, novedades y guía | se abren, se recorren y se cierran |
 | Primera vez | sale la guía sola |
+| Letra grande al 150 % | la ventana crece sin salirse, el panel de la serie se desplaza hasta el final, los mandos de abajo se ven enteros; calidad y «Acerca de» |
+
+La de la letra grande cambia «Tamaño del texto» de Windows del usuario (`TextScaleFactor` en
+`HKCU\Software\Microsoft\Accessibility`) mientras dura: coge el cerrojo del escritorio
+`D:\dev\tmp\escritorio.lock` y devuelve siempre el valor que había.
 
 Cada paso deja una captura en `artifacts/` (fuera de git, hecha con `PrintWindow`, sin robar el
 foco). **Ojo**: la prueba de guardar usa el diálogo de guardar de Windows, que sí se activa: no

@@ -38,6 +38,8 @@
             <SolidColorBrush x:Key="FlagWhite" Color="#FFFFFF" />
 
             <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+            <!-- Letra grande de Windows (General 6.5): TextScale lo cambia al arrancar; lo usan los desplegables. -->
+            <ScaleTransform x:Key="TextScaleTransform" ScaleX="1" ScaleY="1" />
 
             <!-- ============================ Texto ============================ -->
             <Style x:Key="BodyText" TargetType="TextBlock">
@@ -299,7 +301,7 @@
                                        AllowsTransparency="True" PopupAnimation="Fade" Focusable="False">
                                     <Border Background="{DynamicResource CardBackground}"
                                             BorderBrush="{DynamicResource Separator}" BorderThickness="1"
-                                            CornerRadius="10" Padding="4" Margin="0,4,0,0"
+                                            CornerRadius="10" Padding="4" Margin="0,4,0,0" LayoutTransform="{DynamicResource TextScaleTransform}"
                                             MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
                                         <ScrollViewer VerticalScrollBarVisibility="Auto" SnapsToDevicePixels="True">
                                             <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />

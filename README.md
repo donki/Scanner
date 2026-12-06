@@ -81,7 +81,7 @@ ningún dispositivo de verdad) y las ventanas no se activan al abrirse.
 
 ## Pruebas
 
-`tests/Scanner.Tests` (xUnit): **125 pruebas** (2026-12-06), todas en verde. Prueban la lógica y también **las
+`tests/Scanner.Tests` (xUnit): **130 pruebas** (2026-12-06), todas en verde. Prueban la lógica y también **las
 ventanas** (la principal con el escáner y la cámara simulados, calidad, guía, novedades, «Acerca de»,
 avisos), en un hilo STA propio, fuera de la pantalla y con los diálogos de Windows contestados por la
 prueba (`Ui.cs`). Dos de ellas son de integración y solo corren con `SOC_SCAN_INTEGRATION=1`:
@@ -89,7 +89,7 @@ prueba (`Ui.cs`). Dos de ellas son de integración y solo corren con `SOC_SCAN_I
 imagen con la primera cámara.
 
 - Cobertura de **toda la aplicación** (General §8.6, solo líneas ejecutables, medida común
-  `Mobile/Shared/cobertura-app.py` desde `tools\cobertura.ps1`): **84,6 %** (3018 de 3566 líneas)
+  `Mobile/Shared/cobertura-app.py` desde `tools\cobertura.ps1`): **84,6 %** (3064 de 3621 líneas)
   **sin** las de integración (2026-12-06). El 90,5 % del 2026-10-21 se midió **con** ellas y con la
   cuenta de ReportGenerator: lo que falta sin integración es justo el escáner y la cámara de verdad
   (`WinRtScanner`, `CameraDevice`), más el arranque real (instancia única, `OnStartup`) y los caminos
@@ -97,7 +97,7 @@ imagen con la primera cámara.
 - Tiempo del banco: **≈ 13 s** de pruebas (≈ 48 s con el arranque de `dotnet test` y la cobertura);
   **≈ 27 s** con las dos de integración (2026-10-21).
 
-`tests/Scanner.UITests` (FlaUI, modo aislado `SOC_SANDBOX`): **9 pruebas** de interfaz en **≈ 55 s**
+`tests/Scanner.UITests` (FlaUI, modo aislado `SOC_SANDBOX`): **10 pruebas** de interfaz (la de la letra grande al 150 % incluida)
 sobre el exe Debug (ver su [README](tests/Scanner.UITests/README.md)).
 
 ```

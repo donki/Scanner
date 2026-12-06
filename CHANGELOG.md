@@ -1,4 +1,28 @@
-﻿# Changelog — sOC Scanner
+# Changelog — sOC Scanner
+
+## 2026.12.6.0 — Letra grande de Windows
+
+**Español**
+
+- **Con la letra grande de Windows nada se corta** (General §6.5). WPF no hace caso de «Tamaño del
+  texto» de Windows; ahora cada ventana y cada desplegable se amplía con ese factor y la ventana crece
+  lo mismo sin salirse de la pantalla. Al 150 % la ventana principal no cabe de alto: el panel de la
+  izquierda (con la serie, el más largo) se desplaza y los mandos de abajo siguen enteros. El tamaño
+  de la ventana se guarda sin la ampliación, para que no crezca en cada arranque.
+- Pruebas: de lógica de la ampliación y de que el panel de la serie se desplaza, y una prueba de
+  interfaz que pone la letra al 150 % (con el cerrojo del escritorio y devolviéndola siempre como
+  estaba), recorre la serie, la calidad y «Acerca de» y guarda capturas.
+
+**English**
+
+- **With Windows' larger text nothing is cut off** (General §6.5). WPF ignores Windows' «Text size»;
+  now every window and drop-down is scaled by that factor and the window grows the same without
+  leaving the screen. At 150 % the main window does not fit vertically: the left panel (with the
+  batch settings, the longest) scrolls and the bottom controls stay whole. The window size is saved
+  without the scaling, so it does not grow on every start.
+- Tests: scaling logic and the batch panel scrolling, plus a UI test that sets text to 150 % (with
+  the desktop lock, always restoring it), goes through batch mode, quality and About, and saves
+  screenshots.
 
 ## Sin versión nueva (2026-12-06) — Cobertura con la medida común
 

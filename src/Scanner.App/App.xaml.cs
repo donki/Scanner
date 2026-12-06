@@ -60,6 +60,7 @@ public partial class App : Application
         if (Settings.Language is { } lang)
             Loc.Use(lang);
         ThemeManager.Apply();
+        TextScale.Register();
         if (Sandbox.IsOn)
             UseSimulatedDevices();
         else if (!SingleInstance.Claim())
@@ -74,8 +75,9 @@ public partial class App : Application
         var size = args.FindIndex(a => a == "--size");
         if (size >= 0 && size + 1 < args.Count && args[size + 1].Split('x') is [var w, var h] && double.TryParse(w, out var pw) && double.TryParse(h, out var ph))
         {
-            MainView!.Width = pw;
-            MainView.Height = ph;
+            // El tamaño pedido es el de la letra normal: con la letra grande crece igual que la ventana.
+            MainView!.Width = Math.Min(pw * TextScale.Factor, SystemParameters.WorkArea.Width);
+            MainView.Height = Math.Min(ph * TextScale.Factor, SystemParameters.WorkArea.Height);
         }
         MainView!.Dispatcher.BeginInvoke(ShowFirstRunWindows, DispatcherPriority.ApplicationIdle);
     }

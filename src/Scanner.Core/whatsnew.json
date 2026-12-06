@@ -1,5 +1,15 @@
 [
   {
+    "version": "2026.12.6.0",
+    "date": "2026-12-06",
+    "es": [
+      "Con la letra grande de Windows (Tamaño del texto), sOC Scanner se ve más grande y nada se corta; si no cabe de alto, el panel de la izquierda se desplaza."
+    ],
+    "en": [
+      "With Windows' larger text (Text size), sOC Scanner looks larger and nothing is cut off; if it does not fit vertically, the left panel scrolls."
+    ]
+  },
+  {
     "version": "2026.12.4.0",
     "date": "2026-12-04",
     "es": [

@@ -971,8 +971,9 @@ public partial class MainWindow : Window
         }
         if (WindowState == WindowState.Normal)
         {
-            App.Settings.WindowWidth = Width;
-            App.Settings.WindowHeight = Height;
+            // Se guarda el tamaño sin la letra grande (al abrir se vuelve a ampliar): si no, crecería en cada arranque.
+            App.Settings.WindowWidth = Width / TextScale.Factor;
+            App.Settings.WindowHeight = Height / TextScale.Factor;
             App.Settings.Save();
         }
     }
