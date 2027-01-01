@@ -167,6 +167,9 @@ public sealed class MainWindowTests
         ScanApp.Press(scan);
         Assert.True(Wait(() => app.TryById(app.Main, "Page1") is not null && scan.IsEnabled));
         ScanApp.Press(app.Button(app.Main, "LanguageButton"));
+        var languages = app.WaitModal();
+        app.Capture(languages, "idiomas");
+        ScanApp.Press(app.Button(languages, "EnglishButton"));
         Assert.True(Wait(() => app.CurrentMain().FindFirstDescendant(app.Cf.ByAutomationId("ScanButton"))?.Name == "Scan"));
         Assert.Contains("\"language\": \"en\"", app.Settings());
         Assert.True(Wait(() => app.TryById(app.CurrentMain(), "Page1") is not null), "se pierden las hojas al cambiar de idioma");

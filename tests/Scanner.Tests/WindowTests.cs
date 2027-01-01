@@ -484,10 +484,68 @@ public sealed class WindowTests
         Run(() => Click(w.AboutButton));
         Assert.Contains("github.com/donki/Scanner", Started[^1].FileName);
 
+        // El botón del idioma abre los cinco; cerrarlo sin elegir no cambia nada.
+        Answer<LanguageWindow>(l => Click(Find<Button>(l, "CloseButton")));
         Run(() => Click(w.LanguageButton));
-        Assert.NotEqual(language, Loc.Language);
+        Assert.Equal(language, Loc.Language);
+        Answer<LanguageWindow>(l =>
+        {
+            Assert.Contains("Português (Brasil)", AllText(l));
+            Click(Find<Button>(l, "FrenchButton"));
+        });
+        Run(() => Click(w.LanguageButton));
+        Assert.Equal("fr", Loc.Language);
         Loc.Use(language);
         Close(w);
+    }
+
+    [Fact]
+    public void El_selector_ensena_los_cinco_idiomas()
+    {
+        Reset();
+        Run(() =>
+        {
+            // Los cinco, en su orden, con su bandera y su nombre; el activo va relleno de marca.
+            var picker = new LanguagePicker();
+            var buttons = picker.Children.OfType<Button>().ToList();
+            Assert.Equal(Loc.Languages, buttons.Select(b => (string)b.Tag));
+            Assert.Equal(["Español", "English", "Français", "Italiano", "Português (Brasil)"],
+                buttons.Select(b => ((StackPanel)b.Content).Children.OfType<TextBlock>().Single().Text));
+            Assert.All(buttons, b => Assert.NotNull(((StackPanel)b.Content).Children.OfType<Image>().Single().Source));
+            Assert.Same(picker.FindResource("Primary"), picker["es"].Background);
+            Assert.All(buttons.Skip(1), b => Assert.NotSame(picker.FindResource("Primary"), b.Background));
+            // Cabe entero en el sitio que tiene en el diálogo (340 menos márgenes): no se corta.
+            picker.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            Assert.InRange(picker.DesiredSize.Width, 150, 256);
+        });
+    }
+
+    [Theory]
+    [InlineData("fr")]
+    [InlineData("it")]
+    [InlineData("pt-BR")]
+    public void Las_ventanas_se_abren_en_los_idiomas_nuevos(string language)
+    {
+        Reset(new ScannerSettings { Language = language, GuideShown = true });
+        try
+        {
+            Run(() =>
+            {
+                foreach (var w in new Window[] { new MainWindow(), new GuideWindow(1), new WhatsNewWindow(), new AboutWindow(), new LanguageWindow() })
+                {
+                    Show(w);
+                    Assert.NotEmpty(AllText(w));
+                    w.Close();
+                }
+                var about = Show(new AboutWindow());
+                Assert.Contains(Loc.Table(language)["LegalText1"], AllText(about));
+                about.Close();
+            });
+        }
+        finally
+        {
+            Loc.Use("es");
+        }
     }
 
     [Fact]

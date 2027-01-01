@@ -44,7 +44,7 @@ PNG, TIFF o BMP**.
   solo—, apagado o desconectado, permiso de la cámara, fichero abierto en otro programa, disco lleno…)
   con la razón y qué hacer.
 - Guía de configuración (dispositivo en Windows, permiso de la cámara, calidad, carpeta de la serie),
-  novedades de cada versión, español e inglés, tema claro y oscuro, instancia única.
+  novedades de cada versión, español, inglés, francés, italiano y portugués de Brasil, tema claro y oscuro, instancia única.
 
 ## Cómo se ejecuta
 
@@ -81,7 +81,7 @@ ningún dispositivo de verdad) y las ventanas no se activan al abrirse.
 
 ## Pruebas
 
-`tests/Scanner.Tests` (xUnit): **130 pruebas** (2026-12-06), todas en verde. Prueban la lógica y también **las
+`tests/Scanner.Tests` (xUnit): **158 pruebas** (2027-01-01), todas en verde. Prueban la lógica y también **las
 ventanas** (la principal con el escáner y la cámara simulados, calidad, guía, novedades, «Acerca de»,
 avisos), en un hilo STA propio, fuera de la pantalla y con los diálogos de Windows contestados por la
 prueba (`Ui.cs`). Dos de ellas son de integración y solo corren con `SOC_SCAN_INTEGRATION=1`:

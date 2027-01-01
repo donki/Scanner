@@ -70,7 +70,7 @@ hoja se guarda sola con nombre correlativo. PDF, JPG, PNG, TIFF o BMP.
 Windows puede avisar de que el editor es desconocido ("Windows protegió su PC"): pulsa
 "Más información" y "Ejecutar de todas formas".
 
-Software libre bajo licencia MIT. En español y en inglés, claro y oscuro.
+Software libre bajo licencia MIT. En español, inglés, francés, italiano y portugués de Brasil, claro y oscuro.
 "@
 [IO.File]::WriteAllText("$d\LEEME.txt", $leeme, (New-Object Text.UTF8Encoding $false))
 "OneDrive: $d"

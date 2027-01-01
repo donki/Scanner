@@ -27,7 +27,7 @@ UNA A UNA O EN SERIE
 • En serie: cada hoja se guarda sola nada más escanearla con un nombre correlativo (Factura_0007.pdf). Nunca pisa un fichero.
 • Al terminar: abrir, enseñar en su carpeta o copiar el fichero para pegarlo en un correo o un chat.
 
-Los fallos se explican (sin papel, atasco, tapa abierta, permiso de la cámara, disco lleno…) con qué hacer. No se conecta a internet ni sube nada. Sin cuenta, sin anuncios, sin rastreadores. Software libre bajo licencia MIT. En español y en inglés, con modo claro y oscuro.
+Los fallos se explican (sin papel, atasco, tapa abierta, permiso de la cámara, disco lleno…) con qué hacer. No se conecta a internet ni sube nada. Sin cuenta, sin anuncios, sin rastreadores. Software libre bajo licencia MIT. En español, inglés, francés, italiano y portugués de Brasil, con modo claro y oscuro.
 ```
 
 ## Novedades de esta versión

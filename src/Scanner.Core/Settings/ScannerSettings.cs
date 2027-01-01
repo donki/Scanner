@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using SocScanner.Localization;
 using SocScanner.Output;
 using SocScanner.Scanning;
 
@@ -37,11 +38,11 @@ public sealed class ScannerSettings
     public static string FilePath { get; set; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "sOCScanner", "settings.json");
 
-    /// <summary>Documentos del usuario + «Escaneos» («Scans» con Windows en otro idioma); se fija al crear los ajustes.</summary>
+    /// <summary>Documentos del usuario + «Escaneos», en el idioma de Windows; se fija al crear los ajustes.</summary>
     [JsonIgnore]
     public static string DefaultFolder { get; set; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-        CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "es" ? "Escaneos" : "Scans");
+        Loc.Get("FolderName", Loc.SystemLanguage));
 
     public int Schema { get; set; } = CurrentSchema;
     public string? Language { get; set; }
@@ -121,7 +122,7 @@ public sealed class ScannerSettings
     public ScannerSettings Normalize()
     {
         Schema = CurrentSchema;
-        if (Language is not ("es" or "en"))
+        if (!Loc.IsSupported(Language))
             Language = null;
         if (string.IsNullOrWhiteSpace(DeviceId)) DeviceId = null;
         if (!Enum.IsDefined(Source)) Source = ScanSource.Flatbed;

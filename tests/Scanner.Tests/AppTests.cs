@@ -53,7 +53,7 @@ public sealed class AppTests
         Assert.Contains("ajustes ilegibles", File.ReadAllText(AppLog.FilePath));
 
         File.WriteAllText(ScannerSettings.FilePath, """
-            { "language": "fr", "deviceId": " ", "source": 7, "preset": 99, "mode": 5, "saveFolder": "", "batchFolder": " ",
+            { "language": "de", "deviceId": " ", "source": 7, "preset": 99, "mode": 5, "saveFolder": "", "batchFolder": " ",
               "singleFormat": 50, "batchFormat": 60, "batchPrefix": "a:b", "batchSuffix": null, "batchNextNumber": -4,
               "batchDigits": 40, "cameraWidth": 1280, "cameraHeight": 0, "windowWidth": -3, "customQuality": null }
             """);
@@ -199,9 +199,9 @@ public sealed class AppTests
             Loc.Use("es");
             Loc.Use("es");
             Assert.Equal("Escanear", Loc.Get("ActionScan"));
-            Loc.Toggle();
+            Loc.Use("en");
             Assert.Equal("Scan", Loc.Get("ActionScan"));
-            Loc.Use("fr");   // lo que no es español, inglés
+            Loc.Use("de");   // lo que no es ninguno de los cinco, inglés
             Assert.Equal("en", Loc.Language);
             Assert.Equal(string.Empty, Loc.Get("NoExiste"));   // nunca la clave
             Assert.Equal("Page 3", Loc.Format("PageItem", 3));

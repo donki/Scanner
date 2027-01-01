@@ -1,5 +1,24 @@
 [
   {
+    "version": "2027.1.1.0",
+    "date": "2027-01-01",
+    "es": [
+      "También en francés, italiano y portugués de Brasil: elige el idioma con el botón de la cabecera o en «Acerca de». La primera vez se usa el de Windows."
+    ],
+    "en": [
+      "Now also in French, Italian and Brazilian Portuguese: choose the language with the button at the top or in “About”. The first time, the Windows language is used."
+    ],
+    "fr": [
+      "Désormais aussi en français, en italien et en portugais du Brésil : choisissez la langue avec le bouton en haut ou dans « À propos ». La première fois, c'est celle de Windows."
+    ],
+    "it": [
+      "Ora anche in francese, italiano e portoghese brasiliano: scegli la lingua con il pulsante in alto o in «Informazioni». La prima volta si usa quella di Windows."
+    ],
+    "pt-BR": [
+      "Agora também em francês, italiano e português do Brasil: escolha o idioma no botão do topo ou em “Sobre”. Na primeira vez é usado o do Windows."
+    ]
+  },
+  {
     "version": "2026.12.6.0",
     "date": "2026-12-06",
     "es": [
@@ -7,6 +26,15 @@
     ],
     "en": [
       "With Windows' larger text (Text size), sOC Scanner looks larger and nothing is cut off; if it does not fit vertically, the left panel scrolls."
+    ],
+    "fr": [
+      "Avec le texte agrandi de Windows (Taille du texte), sOC Scanner s'affiche en plus grand et rien n'est coupé ; si la hauteur ne suffit pas, le panneau de gauche défile."
+    ],
+    "it": [
+      "Con il testo ingrandito di Windows (Dimensioni testo), sOC Scanner si vede più grande e nulla viene tagliato; se non ci sta in altezza, il pannello di sinistra scorre."
+    ],
+    "pt-BR": [
+      "Com a letra grande do Windows (Tamanho do texto), o sOC Scanner aparece maior e nada é cortado; se não couber na altura, o painel da esquerda rola."
     ]
   },
   {
@@ -17,6 +45,15 @@
     ],
     "en": [
       "When saving as PDF, sOC Scanner asks whether to protect it with a password. If you set one, it will be asked for every time the PDF is opened, in any reader."
+    ],
+    "fr": [
+      "À l'enregistrement en PDF, sOC Scanner demande si vous voulez le protéger par un mot de passe. Si vous en mettez un, il sera demandé à chaque ouverture du PDF, dans n'importe quel lecteur."
+    ],
+    "it": [
+      "Quando salvi in PDF, sOC Scanner chiede se vuoi proteggerlo con una password. Se la imposti, verrà chiesta ogni volta che si apre il PDF, in qualsiasi lettore."
+    ],
+    "pt-BR": [
+      "Ao salvar em PDF, o sOC Scanner pergunta se você quer protegê-lo com senha. Se definir uma, ela será pedida sempre que o PDF for aberto, em qualquer leitor."
     ]
   },
   {
@@ -27,6 +64,15 @@
     ],
     "en": [
       "sOC Scanner arrives in the Microsoft Store: install and update it from there."
+    ],
+    "fr": [
+      "sOC Scanner arrive sur le Microsoft Store : installez-le et mettez-le à jour depuis là."
+    ],
+    "it": [
+      "sOC Scanner arriva sul Microsoft Store: si installa e si aggiorna da lì."
+    ],
+    "pt-BR": [
+      "O sOC Scanner chega à Microsoft Store: instale e atualize por lá."
     ]
   },
   {
@@ -39,6 +85,18 @@
     "en": [
       "Fixed: scans from some scanners (such as a multifunction printer over USB) could not be saved and showed an error. They now save as PDF, JPG, PNG, TIFF or BMP, one at a time or in a batch.",
       "The scanner is no longer asked for options it does not have: brightness, contrast, area and resolution are kept within what it supports."
+    ],
+    "fr": [
+      "Corrigé : les numérisations de certains scanners (comme une imprimante multifonction en USB) ne pouvaient pas être enregistrées et une erreur s'affichait. Elles s'enregistrent maintenant en PDF, JPG, PNG, TIFF ou BMP, une par une ou en série.",
+      "On ne demande plus au scanner des options qu'il n'a pas : la luminosité, le contraste, la zone et la résolution s'adaptent à ce qu'il accepte."
+    ],
+    "it": [
+      "Corretto: le scansioni di alcuni scanner (come una stampante multifunzione via USB) non si potevano salvare e appariva un errore. Ora si salvano in PDF, JPG, PNG, TIFF o BMP, una alla volta o in serie.",
+      "Allo scanner non si chiedono più opzioni che non ha: luminosità, contrasto, area e risoluzione si adattano a ciò che supporta."
+    ],
+    "pt-BR": [
+      "Corrigido: o que era digitalizado com alguns scanners (como uma impressora multifuncional por USB) não podia ser salvo e aparecia um erro. Agora é salvo em PDF, JPG, PNG, TIFF ou BMP, uma a uma ou em série.",
+      "O scanner não recebe mais pedidos de opções que não tem: brilho, contraste, área e resolução se ajustam ao que ele aceita."
     ]
   },
   {

@@ -26,7 +26,7 @@ ONE BY ONE OR IN A SERIES
 • Series: each page saves itself as soon as it's scanned, with a sequential name (Invoice_0007.pdf). It never overwrites a file.
 • When done: open, show in folder or copy the file to paste into an email or chat.
 
-Errors are explained (out of paper, jam, lid open, camera permission, disk full…) with what to do. No internet connection, nothing uploaded. No account, no ads, no trackers. Free software under the MIT licence. In English and Spanish, light and dark mode.
+Errors are explained (out of paper, jam, lid open, camera permission, disk full…) with what to do. No internet connection, nothing uploaded. No account, no ads, no trackers. Free software under the MIT licence. In English, Spanish, French, Italian and Brazilian Portuguese, light and dark mode.
 ```
 
 ## What's new in this version
